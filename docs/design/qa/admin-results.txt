@@ -1,0 +1,12 @@
+PASS unknown phone and wrong code
+PASS operations queue and role navigation
+PASS R7 order 140482
+PASS Persian search, status and return
+PASS restricted routes
+PASS sign out and manager login
+PASS manager queue and payment hold
+PASS public catalog and limits
+PASS nested categories, parent changes, duplicate and cycle checks, role guard
+PASS content controls, optional label, feature flags and public images
+PASS sourcing, readiness, tracking, delivery and payment hold
+PASS payment hold, follow-up, rejection, partial return, failed retry, receipt verification and repeated submission

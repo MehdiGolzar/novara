@@ -1,0 +1,45 @@
+PASS home, timings, announcements, category tree, inherited filters, stock, scores & reviews
+PASS phone login, cart controls, validation, all six payment methods, delivery and demo order
+PASS hero editor, settings isolation, storage, undo
+PASS subcategory destinations and sources, active filters and side cart synchronization
+PASS hero & notice settings submission and restoration
+PASS profile and phone verification including rejected OTP
+PASS order statuses, addresses, favorite and comment synchronization
+PASS wallet top-up, full wallet, actual demo debit and history, alerts, returning account
+PASS description variants, selected gallery image, cycling, zoom bounds, custom images, preview and undo
+PASS 2016 payment splits, history, opt-out, delivery changes
+PASS sort options and ratings visibility
+PASS profile-only editing, order reviews, delivered-only rating, invoice, refund, tracking, mixed receipts, OTP, colors, votes
+PASS processing, cancellation, shipped tracking, repurchase, partial returns, pending and completed refund states
+PASS unavailable variant, restock after login, notification, variant galleries, zoom, editor, code/link navigation
+PASS review pictures, buyer verification, store reply, sorting and moderation
+PASS price review, stock recheck, failed payment, retry and exactly one wallet credit
+PASS attachment count and invalid types, share payload (simulated APIs)
+PASS unavailable, stopped and unapproved combinations blocked, including repeat and stale cart
+PASS confirmed request, quantity cap, direct sale and slowest item shipping lead time
+PASS guest, wrong OTP, return to checkout with exact draft and cart, approval consumed
+PASS decline, cancel, variant and product level policies
+PASS R3 unique SKUs, color, size, price and stock filters, exact links and unavailable combinations
+PASS R3 different model price, picture, ceiling, multiple lines and exact cash and installment totals
+PASS R3 only changed SKU repriced, explicit acceptance before debit, wallet split and deduction by variant
+PASS R3 immutable unit price and image on prior receipt, current repurchase, one-time inventory restoration
+PASS R3 supply approvals scoped to SKU, Persian amounts, custom cover, gateway fallback, validation
+PASS R3 1872 variant payment calculations on 52 combinations
+PASS R4 wrong and correct OTP, hand-typed town, guest draft, saved address switch and restoration
+PASS R4 all 31 regions, 107 listed cities, 5 express options, cascading reset and custom village
+PASS R4 independent validation errors, optional unit, Arabic and Persian digits, leading zero, cart round trip
+PASS R4 one parcel, slowest lead, delivery window, automatic fallback and wallet boundary
+PASS R4 unsupported destination blocks submission and preserves wallet, inventory, basket and address
+PASS R4 opt-in address book, immutable recipient snapshot, delivery and payment totals
+PASS R4 compatible delivery address edit, price protection, no mutation after shipment
+PASS R4 first-use shipping shortcut, post-login totals and preservation of existing basket and address
+PASS R5 pending holds, profile and tracking, retry and double submission blocked
+PASS R5 amount mismatch, late success and repeated callback settle only once
+PASS R5 cancellation, failure, late failure release, same-ID retry, stale attempt ignored
+PASS R5 changed price blocks old quote
+PASS R6 nine direct guide routes, footer coverage, sample labels and unknown target
+PASS R6 product and selected variant remain intact across related guides
+PASS R6 all seven checkout links retain postal code, express service, provider, wallet and basket
+PASS R6 order context, message draft, escaping and local preview without payment mutation
+PASS R7 side cart photo and title links preserve exact color, size, quantities and close drawer
+PASS R7 full cart photo and title links preserve exact color, size, quantities and close drawer

@@ -3,5 +3,11 @@
   "private": true,
   "engines": {
     "node": "26.15.1"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.5.2",
+    "@types/node": "26.6.12",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15"
   }
 }

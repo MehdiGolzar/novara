@@ -29,11 +29,18 @@ test('report drift in exported OpenAPI', () => {
 
 test('registry verification succeeds with synchronized CSVs and no write permission', () => {
   // Use the real CLI and let Node deny any attempt to regenerate files.
-  const result = spawnSync(process.execPath, [
-    '--permission', '--allow-fs-read=*', 'scripts/check.mjs', '--check',
-    // Include the exported spec once the first contract has been delivered.
-    ...(load().api.some(op => op.contract) ? ['docs/openapi.json'] : []),
-  ], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
+  const result = spawnSync(
+    process.execPath,
+    [
+      '--permission',
+      '--allow-fs-read=*',
+      'scripts/check.mjs',
+      '--check',
+      // Include the exported spec once the first contract has been delivered.
+      ...(load().api.some((op) => op.contract) ? ['docs/openapi.json'] : []),
+    ],
+    { cwd: new URL('../', import.meta.url), encoding: 'utf8' },
+  );
   // Include CLI diagnostics when the read-only invocation fails.
   assert.equal(result.status, 0, result.stderr);
 });

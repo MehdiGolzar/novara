@@ -1,0 +1,16 @@
+**/node_modules/
+**/.tools/
+**/.pnpm-store/
+**/coverage/
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/generated/
+**/*.generated.*
+**/next-env.d.ts
+docs/
+pnpm-lock.yaml
+*.md
+*.html
+*.zip

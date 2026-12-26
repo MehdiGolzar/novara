@@ -2,4 +2,8 @@ packages:
   - apps/api
   - apps/web
 
+# Tests use the published watcher binary and never build it from source.
+allowBuilds:
+  '@parcel/watcher': false
+
 sharedWorkspaceLockfile: true

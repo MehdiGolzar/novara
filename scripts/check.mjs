@@ -45,7 +45,12 @@ export function check(data, spec) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const read = path => JSON.parse(readFileSync(path, 'utf8'));
   const data = read('docs/registry.json');
-  const spec = process.argv[2] ? read(process.argv[2]) : undefined;
+  // Keep the original positional OpenAPI argument for regeneration.
+  const checkOnly = process.argv[2] === '--check';
+  // Verification accepts the same optional spec after the flag.
+  const specPath = process.argv[checkOnly ? 3 : 2];
+  // Never skip an explicitly supplied contract.
+  const spec = specPath ? read(specPath) : undefined;
   // Do not silently skip contract checks after the first documented API.
   if (data.api.some(op => op.contract)) assert.ok(spec, 'Pass the exported OpenAPI JSON file');
   check(data, spec);
@@ -54,7 +59,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const quote = value => '"' + String(value).replaceAll('"','""') + '"';
     const keys = Object.keys(rows[0]);
     const lines = [keys, ...rows.map(row => keys.map(key => row[key]))];
-    writeFileSync('docs/' + name + '.csv', '\uFEFF' + lines.map(line => line.map(quote).join(',')).join('\r\n'));
+    // Both modes must use the same BOM, quoting and CRLF delimiters.
+    const csv = '\uFEFF' + lines.map(line => line.map(quote).join(',')).join('\r\n');
+    // Use the existing export location for each registry section.
+    const path = 'docs/' + name + '.csv';
+    // Verification reports stale output without printing the full CSV.
+    if (checkOnly) {
+      // Missing files also fail verification through readFileSync.
+      assert.ok(readFileSync(path, 'utf8') === csv, path + ' is stale. Regenerate registry exports.');
+    } else {
+      // Preserve the original generation command for maintainers.
+      writeFileSync(path, csv);
+    }
     console.log(name, rows.filter(row => row.status === 'done').length, '/', rows.length);
   }
 }

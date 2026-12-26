@@ -1,0 +1,65 @@
+# Dependencies, local tooling and caches
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+/.tools/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# NestJS, Next.js and compiler output
+dist/
+build/
+.next/
+out/
+.vercel/
+next-env.d.ts
+
+# Test runners and coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.npmrc
+.netrc
+.pgpass
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local database state and backups. Keep Prisma migrations and SQL sources.
+pgdata/
+*.dump
+*.backup
+*.sql.gz
+*.db
+*.db-journal
+compose.override.y*ml
+docker-compose.override.y*ml
+
+# Local logs, scratch files and editor state
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+*.tmp
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -5,8 +5,8 @@
       "title": "انتخاب‌های فنی",
       "goal": "تصمیم‌های Q07 را ثبت کن. نسخه‌های پایدار سازگار را هنگام شروع بررسی و قفل کن. تنظیمات نمونهٔ فاقد راز آماده کن.",
       "tests": "T12 T14",
-      "status": "planned",
-      "evidence": ""
+      "status": "active",
+      "evidence": "I0.1.2–I0.1.4 · docs/adr/0001-project-workspace-and-runtime.md · Node 26.15.1 · pnpm 12.31.0 · pnpm install --frozen-lockfile · scripts/check.test.mjs"
     },
     {
       "id": "I0.2",

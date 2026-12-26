@@ -1,0 +1,14 @@
+{
+  "name": "novara",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "26.15.1",
+    "pnpm": "12.31.0"
+  },
+  "scripts": {
+    "registry:test": "node --test scripts/check.test.mjs",
+    "registry:check": "node scripts/check.mjs --check",
+    "registry:generate": "node scripts/check.mjs"
+  }
+}

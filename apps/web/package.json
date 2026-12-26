@@ -1,0 +1,7 @@
+{
+  "name": "@novara/web",
+  "private": true,
+  "engines": {
+    "node": "26.15.1"
+  }
+}

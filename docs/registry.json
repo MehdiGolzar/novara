@@ -6,7 +6,7 @@
       "goal": "تصمیم‌های Q07 را ثبت کن. نسخه‌های پایدار سازگار را هنگام شروع بررسی و قفل کن. تنظیمات نمونهٔ فاقد راز آماده کن.",
       "tests": "T12 T14",
       "status": "active",
-      "evidence": "I0.1.2–I0.1.6 · docs/adr/0001-project-workspace-and-runtime.md · Node 26.15.1 · pnpm 12.31.0 · pnpm install --frozen-lockfile · scripts/check.test.mjs · apps/api/test/environment.test.ts · pnpm typecheck · pnpm lint · pnpm test:coverage"
+      "evidence": "I0.1.2–I0.1.6 · docs/adr/0001-project-workspace-and-runtime.md · Node 26.15.1 · pnpm 12.31.0 · pnpm install --frozen-lockfile · scripts/check.test.mjs · apps/api/test/environment.test.ts · pnpm typecheck · pnpm lint · pnpm test:coverage · I0.1.7–I0.1.8 · docs/adr/0002-module-boundaries.md · scripts/boundaries.test.mjs · scripts/check.test.mjs · pnpm boundaries:check · pnpm registry:check · docs/adr/0003-api-test-runner.md · Vitest 5.1.2 · pnpm test · pnpm test:coverage · pnpm audit · pnpm audit --prod · pnpm audit deprecations · docs/technical-debt.md"
     },
     {
       "id": "I0.2",

@@ -11,13 +11,14 @@
     "lint:fix": "pnpm lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p apps/api/tsconfig.json --noEmit",
+    "typecheck": "pnpm --filter @novara/api typecheck",
     "test": "pnpm registry:test && pnpm test:unit",
-    "test:unit": "pnpm --filter @novara/api exec node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
-    "test:coverage": "pnpm test:unit --coverage",
-    "registry:test": "node --test scripts/check.test.mjs",
+    "test:unit": "pnpm --filter @novara/api test",
+    "test:coverage": "pnpm --filter @novara/api test:coverage",
+    "registry:test": "node --test scripts/check.test.mjs scripts/boundaries.test.mjs",
     "registry:check": "node scripts/check.mjs --check",
-    "registry:generate": "node scripts/check.mjs"
+    "registry:generate": "node scripts/check.mjs",
+    "boundaries:check": "node scripts/boundaries.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

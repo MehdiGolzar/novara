@@ -1,5 +1,5 @@
-import { expect, test } from '@jest/globals';
-import { validateEnvironment } from '../src/config/environment';
+import { expect, test } from 'vitest';
+import { validateEnvironment, type ApiEnvironment } from '../src/config/environment';
 
 // Synthetic input only. These tests never open a database connection.
 const valid = Object.freeze({
@@ -14,11 +14,11 @@ test.each(['NODE_ENV', 'API_PORT', 'DATABASE_URL'])('reports missing %s', (key) 
 
 test.each(['development', 'test', 'production'])('accepts %s and selects only API keys', (mode) => {
   const input = Object.freeze({ ...valid, NODE_ENV: mode, EXTRA: 'unused' });
-  expect(validateEnvironment(input)).toStrictEqual({
-    NODE_ENV: mode,
-    API_PORT: 3001,
-    DATABASE_URL: valid.DATABASE_URL,
-  });
+  const config = validateEnvironment(input);
+  expect(config.NODE_ENV).toBe(mode);
+  expect(config.API_PORT).toBe(3001);
+  expect(config.DATABASE_URL === valid.DATABASE_URL).toBe(true);
+  expect('EXTRA' in config).toBe(false);
 });
 
 test.each(['', 'staging', 'TEST', ' production'])('rejects invalid NODE_ENV %j', (mode) => {
@@ -49,6 +49,31 @@ test.each([
   'postgres://localhost/db#fragment',
   'postgres://localhost/db%ZZ',
   'postgres://localhost/db\u0000name',
+  'postgres://localhost/db%00',
+  'postgres://localhost/db%FF',
+  'postgres://localhost/db/../other',
+  'postgres://host1,host2/db',
+  'postgres://host1%2Chost2/db',
+  'postgres://%2Ftmp/db',
+  'postgres://localhost:/db',
+  'postgres://localhost/..',
+  'postgres://localhost/%2e',
+  'postgres://localhost/.%2E',
+  'postgres://localhost/%2e%2e/db',
+  'postgres://localhost/db%2Fother',
+  'postgres://localhost/db%5cother',
+  'postgres://localhost/db\\other',
+  'postgres://localhost/db//',
+  'postgres://localhost/db%',
+  'postgres://localhost/db%C0%AF',
+  'postgres://localhost/db\uD800',
+  'postgres://localhost/db?application_name=%FF',
+  'postgres://name%00@localhost/db',
+  'postgres://name:%FF@localhost/db',
+  'postgres://localhost/db?host=other',
+  'postgres://localhost/db?%64bname=other',
+  'postgres://localhost/db?port=0',
+  'postgres://localhost/db?hostaddr=other',
 ])('rejects invalid PostgreSQL configuration (case %#)', (url) => {
   expect(() => validateEnvironment({ ...valid, DATABASE_URL: url })).toThrow('DATABASE_URL');
 });
@@ -56,8 +81,39 @@ test.each([
 test('preserves the postgres alias, IPv6 and query options without changing process.env', () => {
   const url = 'postgres://[::1]/novara_test?sslmode=require';
   const before = process.env.DATABASE_URL;
-  expect(validateEnvironment({ ...valid, DATABASE_URL: url }).DATABASE_URL).toBe(url);
+  expect(validateEnvironment({ ...valid, DATABASE_URL: url }).DATABASE_URL === url).toBe(true);
   expect(process.env.DATABASE_URL === before).toBe(true);
+});
+
+test.each([
+  'postgres://localhost:1/db',
+  'postgres://localhost:65535/db%20name?application_name=a%2Fb',
+  'postgres://user%40name:p%3Ass@localhost/novara_test',
+  'postgresql://user:p%40ss@[2001:db8::1]:5432/novara%5Ftest?sslmode=require&application_name=novara',
+])('preserves valid encoded credentials and database URL (case %#)', (url) => {
+  expect(validateEnvironment({ ...valid, DATABASE_URL: url }).DATABASE_URL === url).toBe(true);
+});
+
+// Structural assignment alone would miss the loss of a readonly modifier.
+type SameType<A, B> =
+  (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
+
+test('exposes only readonly settings and leaves explicit input unchanged', () => {
+  const readonlyOutput: SameType<ApiEnvironment, Readonly<ApiEnvironment>> = true;
+  expect(readonlyOutput).toBe(true);
+  const input = { ...valid, OTHER: 'unused' };
+  const before = { ...input };
+  const config = validateEnvironment(input);
+  expect(Object.keys(config).sort()).toEqual(['API_PORT', 'DATABASE_URL', 'NODE_ENV']);
+  expect(JSON.stringify(input) === JSON.stringify(before)).toBe(true);
+  expect(Object.isFrozen(input)).toBe(false);
+});
+
+test('returns a frozen validated configuration object', () => {
+  const config = validateEnvironment(valid);
+  expect(Object.isFrozen(config)).toBe(true);
+  expect(Reflect.set(config, 'API_PORT', 4000)).toBe(false);
+  expect(config.API_PORT).toBe(3001);
 });
 
 test.each(['NODE_ENV', 'API_PORT', 'DATABASE_URL'])('redacts invalid %s values', (key) => {

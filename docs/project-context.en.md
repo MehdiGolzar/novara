@@ -10,13 +10,13 @@
 
 **Architecture** The pnpm workspace contains the API and web apps. The planned NestJS service is a modular monolith with Clean Architecture and selective DDD. Each module owns its writes. PostgreSQL runs locally in Compose. Prisma is planned for persistence and Next.js for the web. Only the OpenAPI-generated client and wire types are shared. [Decision 0002](adr/0002-module-boundaries.md) covers direct boundaries, unsupported cases and the composition root.
 
-**Implementation status** I0.1 is active. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. Runnable applications, business schemas, CI and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.md) and [acceptance criteria](acceptance.md) define phase order and requirements. Section 5 contains design references.
+**Implementation status** I0.1 is active. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. The CI workflow is ready locally. Runnable applications, business schemas and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.md) and [acceptance criteria](acceptance.md) define phase order and requirements. Section 5 contains design references.
 
-**Latest work** I0.1.9 verified PostgreSQL 17.12 with local TCP authentication, persistent storage, container recreation and restart. See [decision 0004](adr/0004-postgresql-compose.md) and [setup](backend.md). The owner accepted the bilingual handoff. Previous evidence follows. After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.md) and the [debt register](technical-debt.md) record the evidence and its limits. Test real NestJS injection in I0.3.
+**Latest work** I0.1.10 added GitHub Actions for quality, audits and a separate PostgreSQL smoke test. Local checks passed. Hosted verification awaits the owner’s push. See [decision 0005](adr/0005-github-actions.md). I0.1.9 was accepted after independent review and verified PostgreSQL 17.12 with local TCP authentication, persistent storage, container recreation and restart. See [decision 0004](adr/0004-postgresql-compose.md) and [setup](backend.md). The owner accepted the bilingual handoff. Previous evidence follows. After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.md) and the [debt register](technical-debt.md) record the evidence and its limits. Test real NestJS injection in I0.3.
 
 **Working method** Activate the local versions using the [setup guide](../README.md). Section 8 lists frozen installation, tests, coverage, type checking, lint, boundaries, registry and audit commands. Reproduce the expected failure before fixing it. Make the smallest change, refactor and rerun tests. Use English for code, identifiers and logic comments and Persian for handoffs. Keep actual data and secrets out of the repository. Synchronize both editions of this document, both consumer guides and the debt register with evidence and rollback instructions at each step.
 
-**Next decision** The owner controls the commit. The proposed next step, I0.1.10 for CI and documentation, requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
+**Next decision** The owner controls the commit. The proposed next step, I0.1.11 for infrastructure acceptance, requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
 
 ## 1. Handoff snapshot
 
@@ -28,15 +28,16 @@
   "designBaseline": "5.5",
   "progressSource": "docs/registry.json",
   "branch": "main",
-  "baseRevision": "2b5e4f5",
-  "handoffEvidence": "local-working-tree-postgresql-verified",
+  "baseRevision": "0da71f6",
+  "handoffEvidence": "local-workflow-verified-hosted-run-pending",
   "activeTaskAtHandoff": "I0.1",
-  "scope": ["I0.1.9"],
-  "stopBefore": "I0.1.10",
+  "scope": ["I0.1.10"],
+  "stopBefore": "I0.1.11",
   "toolchain": {"node": "26.15.1", "pnpm": "12.31.0", "typescript": "6.0.3"},
-  "review": "postgresql-compose-local-development",
+  "review": "github-actions-ci-and-documentation",
+  "ci": {"workflow": ".github/workflows/ci.yml", "jobs": ["quality", "postgres"], "local": "passed", "hosted": "pending-owner-push", "actionlint": "1.7.12", "postgresCleanup": "verified-success-and-failure"},
   "database": {"image": "postgres:17.12-bookworm", "engine": "29.7.2", "compose": "5.5.0", "bind": "127.0.0.1:5432", "volume": "novara_postgres_data", "runtime": "isolated-project-verified-stopped", "auth": "scram-sha-256", "persistence": "recreated-and-restarted"},
-  "auditEvidence": "previous-vitest-migration",
+  "auditEvidence": "local-ci-three-checks-passed",
   "baselineTestsPassed": {"environment": 68, "boundaries": 41, "registry": 80},
   "localTestsPassed": {"environment": 68, "boundaries": 52, "registry": 89},
   "uniqueTestsPassed": 209,
@@ -45,7 +46,7 @@
   "ownerFrozenInstall": "passed-in-new-repository-location",
   "ownerTestsPassed": 209,
   "frozenInstall": "passed-strict-peers",
-  "cleanInstall": "passed-isolated-offline-warm-store",
+  "cleanInstall": "passed-isolated-after-registry-metadata-retry",
   "onlineAudit": {"development": {"moderate": 0, "low": 0}, "knownProductionVulnerabilities": 0, "deprecated": []},
   "securityFindings": [],
   "resolvedDebt": ["TD-001", "TD-002", "TD-003", "TD-004", "TD-005", "TD-006", "TD-007", "TD-008"],
@@ -56,10 +57,10 @@
   "implementedHttpOperations": 0,
   "contractVerification": "pending-real-openapi-and-http-tests",
   "blocked": [],
-  "pending": ["owner-commit", "new-authorization-for-I0.1.10"],
-  "git": {"staged": 0, "unstagedModified": 10, "untracked": 3},
+  "pending": ["owner-commit", "hosted-ci-verification", "new-authorization-for-I0.1.11"],
+  "git": {"staged": 0, "unstagedModified": 11, "untracked": 4},
   "handoffEditions": ["docs/project-context.md", "docs/project-context.en.md"],
-  "ownerAccepted": ["I0.1.7", "I0.1.8", "api-vitest-migration", "bilingual-handoff"],
+  "ownerAccepted": ["I0.1.7", "I0.1.8", "api-vitest-migration", "bilingual-handoff", "I0.1.9"],
   "debtApproval": "explicit-owner-only",
   "approvedDeferrals": [],
   "consumerGuides": ["docs/backend-integration-guide.md", "docs/backend-integration-guide.en.md"],
@@ -69,6 +70,15 @@
 ```
 
 ### State observed on 2027-01-01
+
+On main at `0da71f6`, the starting tree was clean and matched origin/main. I0.1.10 adds 4 files and modifies 11. Nothing is staged. Stop before I0.1.11. Compare Git and owner instructions before continuing.
+
+- **CI** The [workflow](../.github/workflows/ci.yml) runs on push, pull requests and manual dispatch with read-only contents access. The two jobs isolate quality and PostgreSQL. [Decision 0005](adr/0005-github-actions.md) records pinned action commits, policies and rollback. The owner accepted I0.1.9 after independent review.
+- **Local checks** actionlint 1.7.12, YAML, Bash syntax and script references passed. A fresh copy with an empty store used the pinned Node version and verified pnpm download. A registry metadata timeout required a retry. Frozen strict-peer installation passed with an unchanged lockfile. Typecheck, lint, formatting, tests, coverage, registry and boundaries passed. All 209 tests passed, with full coverage for environment.ts. All three audits passed without findings. The debt register stayed unchanged.
+- **Database** The isolated Compose project passed configuration, startup, health, authenticated SELECT 1 and wrong-password rejection. Cleanup of the temporary container, network and volume was verified on success and forced failure. Persistence and recovery remain I0.1.9 evidence.
+- **Pending** The hosted workflow has yet to run. After an authorized push, follow [README](../README.md) to check both jobs and record the run link and SHA. Preserve the earlier evidence below. Roll back only this step's files and regenerate CSVs from the reconciled registry. Both consumer guides were reviewed with no contract impact.
+
+### I0.1.9 handoff before independent acceptance
 
 On main at `2b5e4f5` the starting tree was clean. I0.1.9 adds 3 files and modifies 10, with no staged changes. Stop before I0.1.10. Compare Git and owner instructions before continuing.
 
@@ -132,7 +142,7 @@ export PATH="$PWD/.tools/bin:$PATH"
 - **Blocker at the time** Proxy DNS blocked all three audits. Four development advisories matched the lockfile. Acceptance of TD-001 through TD-005 remained open. If the audit revealed no compatible solution, the owner was to decide on alternatives or explicit deferral with scope and deadline. TD-006 remained open for actual integration. No debt or extension was accepted.
 - **Rollback** There was no migration or change to operational data. Before merging, isolate the step's delta against the session baseline. Revert only the relevant changes, preserving owner drafts in code, tests, commands, documentation and evidence. Regenerate and check CSVs from the reconciled registry. Replacing the whole tree with HEAD would lose drafts.
 
-**Next steps after review and a new request** I0.1.9 covered PostgreSQL and Compose. I0.1.10 is proposed for CI and documentation and I0.1.11 for infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
+**Next steps after review and a new request** I0.1.9 covered PostgreSQL and Compose. I0.1.10 covered CI and documentation. I0.1.11 is proposed for infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
 
 ## 2. Source map and conflict resolution
 
@@ -394,6 +404,7 @@ git status --short
 | 2027-01-01, I0.1.7 and I0.1.8 | Owner approved Vitest without SWC to remove vulnerable paths and retain test style. | Local API migration and completion review | [Decision 0003](adr/0003-api-test-runner.md), [debt register](technical-debt.md), 209 tests and three successful audits | Reproduce metadata or coverage failures and obtain an owner decision on rollback. |
 | 2027-01-01, I0.1.7 and I0.1.8 handoff | Implementation and migration accepted after independent review. Synchronize both editions for continuity across models. | Owner instruction for pre-commit documentation | Both handoff editions, AGENTS.md and review package | Revisit both editions and recommendations when evidence or model capabilities change. |
 | 2027-01-01, I0.1.9 | Pin PostgreSQL 17.12 and enforce TCP SCRAM including loopback for local development. | Owner request for PostgreSQL and Compose | [Decision 0004](adr/0004-postgresql-compose.md), authenticated SQL, recreation and restart | Reassess storage and restore before major upgrades. |
+| 2027-01-01, I0.1.10 | Use GitHub Actions for the existing host with separate quality and database jobs. | Owner request and acceptance of I0.1.9 | [Decision 0005](adr/0005-github-actions.md), local checks and cleanup | Verify the hosted run after the owner pushes. Revisit on platform changes. |
 
 ### Starting a new session
 

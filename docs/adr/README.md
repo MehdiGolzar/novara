@@ -7,4 +7,5 @@
 | 0001 | [فضای کاری و محیط اجرای پروژه](0001-project-workspace-and-runtime.md) | پذیرفته‌شده |
 | 0002 | [مرزهای ماژول](0002-module-boundaries.md) | پذیرفته‌شده پس از بازبینی مستقل |
 | 0003 | [آزمون API](0003-api-test-runner.md) | پذیرفته‌شده پس از بازبینی مستقل |
-| 0004 | [PostgreSQL و Docker Compose](0004-postgresql-compose.md) | پیاده‌سازی محلی برای بازبینی مالک |
+| 0004 | [PostgreSQL و Docker Compose](0004-postgresql-compose.md) | پذیرفته‌شده پس از بازبینی مستقل |
+| 0005 | [کنترل یکپارچگی با GitHub Actions](0005-github-actions.md) | پیاده‌سازی محلی، اجرای میزبانی‌شده در انتظار ارسال |

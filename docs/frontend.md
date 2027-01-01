@@ -1,5 +1,7 @@
 # راهنمای مستقل وب • I0.1
 
+[English](frontend.en.md)
+
 برای شروع و تحویل هر گام، سند ادامهٔ [فارسی](project-context.md) و [English](project-context.en.md)، [دفتر بدهی](technical-debt.md) و هر دو راهنمای مصرف‌کنندهٔ [فارسی](backend-integration-guide.md) و [انگلیسی](backend-integration-guide.en.md) را تطبیق دهید.
 
 مرز import میان وب و پیاده‌سازی API با `pnpm boundaries:check` کنترل می‌شود. فایل‌های داخلی API، NestJS DTO و Prisma یا زیرساخت پایگاه داده برای وب مجاز نیستند؛ تنها قرارداد wire تولیدشده از OpenAPI می‌تواند مرز برنامه را طی کند. قواعد کامل و موارد پشتیبانی‌نشده در [ADR مرز ماژول‌ها](adr/0002-module-boundaries.md) آمده‌اند.

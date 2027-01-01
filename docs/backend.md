@@ -1,5 +1,7 @@
 # قرارداد پیشنهادی بک‌اند • I0.1
 
+[English](backend.en.md)
+
 برای شروع و تحویل هر گام، سند ادامهٔ [فارسی](project-context.md) و [English](project-context.en.md)، [دفتر بدهی](technical-debt.md) و هر دو راهنمای مصرف‌کنندهٔ [فارسی](backend-integration-guide.md) و [انگلیسی](backend-integration-guide.en.md) را تطبیق دهید.
 
 در I0.1 بستهٔ خصوصی `@novara/api` در فضای کاری تعریف شده است. PostgreSQL محلی در Docker Compose با volume نام‌دار اجرا می‌شود. راه‌اندازی NestJS و Prisma، اتصال سرویس روی میزبان و تولید OpenAPI به مراحل آینده تعلق دارند. [تصمیم زیرساخت](adr/0001-project-workspace-and-runtime.md)

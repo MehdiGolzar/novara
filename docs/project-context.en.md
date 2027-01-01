@@ -8,15 +8,21 @@
 
 **First action** Read the owner's current instructions, the [root rules](../AGENTS.md) and the applicable [API](../apps/api/AGENTS.md) or [web](../apps/web/AGENTS.md) rules. From the root, compare `git status --short --branch`, unstaged and staged differences, new files and history with the JSON below. Preserve owner changes. Read only the relevant sections and their sources to keep costs down. On interruption, record the last test, blocker, authorized scope and first safe action.
 
-**Architecture** The pnpm workspace contains the API and web apps. The planned NestJS service is a modular monolith with Clean Architecture and selective DDD. Each module owns its writes. PostgreSQL runs locally in Compose. Prisma is planned for persistence and Next.js for the web. Only the OpenAPI-generated client and wire types are shared. [Decision 0002](adr/0002-module-boundaries.md) covers direct boundaries, unsupported cases and the composition root.
+**Architecture** The pnpm workspace contains the API and web apps. The planned NestJS service is a modular monolith with Clean Architecture and selective DDD. Each module owns its writes. PostgreSQL runs locally in Compose. Prisma is planned for persistence and Next.js for the web. Only the OpenAPI-generated client and wire types are shared. [Decision 0002](adr/0002-module-boundaries.en.md) covers direct boundaries, unsupported cases and the composition root.
 
-**Implementation status** I0.1 is active. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. The CI workflow is ready locally. Runnable applications, business schemas and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.md) and [acceptance criteria](acceptance.md) define phase order and requirements. Section 5 contains design references.
+**Implementation status** I0.1 is complete. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. Both hosted CI jobs passed. Runnable applications, business schemas and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.en.md) and [acceptance criteria](acceptance.en.md) define phase order and requirements. Section 5 contains design references.
 
-**Latest work** I0.1.10 added GitHub Actions for quality, audits and a separate PostgreSQL smoke test. Local checks passed. Hosted verification awaits the owner’s push. See [decision 0005](adr/0005-github-actions.md). I0.1.9 was accepted after independent review and verified PostgreSQL 17.12 with local TCP authentication, persistent storage, container recreation and restart. See [decision 0004](adr/0004-postgresql-compose.md) and [setup](backend.md). The owner accepted the bilingual handoff. Previous evidence follows. After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.md) and the [debt register](technical-debt.md) record the evidence and its limits. Test real NestJS injection in I0.3.
+**Latest work** The owner accepted I0.1 after independent review including hosted CI. Before the commit, the [bilingual inventory](documentation.en.md) records all Markdown editions. This pass covers documentation only. I0.1.11 closed foundation acceptance. The [acceptance record](foundation-acceptance.en.md) links the successful hosted run and the next slice. I0.1.10 added GitHub Actions for quality, audits and a separate PostgreSQL smoke test. See [decision 0005](adr/0005-github-actions.en.md). I0.1.9 was accepted after independent review and verified PostgreSQL 17.12 with local TCP authentication, persistent storage, container recreation and restart. See [decision 0004](adr/0004-postgresql-compose.en.md) and [setup](backend.en.md). The owner accepted the bilingual handoff. Previous evidence follows. After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.en.md) and the [debt register](technical-debt.en.md) record the evidence and its limits. Test real NestJS injection in I0.3.
 
-**Working method** Activate the local versions using the [setup guide](../README.md). Section 8 lists frozen installation, tests, coverage, type checking, lint, boundaries, registry and audit commands. Reproduce the expected failure before fixing it. Make the smallest change, refactor and rerun tests. Use English for code, identifiers and logic comments and Persian for handoffs. Keep actual data and secrets out of the repository. Synchronize both editions of this document, both consumer guides and the debt register with evidence and rollback instructions at each step.
+**Working method** Activate the local versions using the [setup guide](../README.en.md). Section 8 lists frozen installation, tests, coverage, type checking, lint, boundaries, registry and audit commands. Reproduce the expected failure before fixing it. Make the smallest change, refactor and rerun tests. Use English for code, identifiers and logic comments and Persian for handoffs. Keep actual data and secrets out of the repository. Synchronize both editions of this document, both consumer guides and the debt register with evidence and rollback instructions at each step.
 
-**Next decision** The owner controls the commit. The proposed next step, I0.1.11 for infrastructure acceptance, requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
+**Next decision** The owner controls the commit. The first web and service slice under I0.2 and I0.3 requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
+
+### Bilingual documentation
+
+Use the [document inventory](documentation.en.md) to find both editions and the [engineering rules](../AGENTS.md) to start work. Create every project Markdown document in Persian and English. Keep the original path. A Persian original uses `document.md` and `document.en.md`. An English original uses `document.md` and `document.fa.md`. Keep each canonical `AGENTS.md` in place.
+
+Link editable editions both ways. Update them in the same working change and verify technical meaning, decisions, status, data, commands, examples, evidence and limitations before finishing. Only `docs/registry.json` controls progress. Preserve historical originals in `docs/design`. Their indexed translations in `docs/translations` retain the historical context.
 
 ## 1. Handoff snapshot
 
@@ -24,20 +30,23 @@
 {
   "project": "Novara",
   "contextSchema": 1,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "designBaseline": "5.5",
   "progressSource": "docs/registry.json",
   "branch": "main",
-  "baseRevision": "0da71f6",
-  "handoffEvidence": "local-workflow-verified-hosted-run-pending",
-  "activeTaskAtHandoff": "I0.1",
-  "scope": ["I0.1.10"],
-  "stopBefore": "I0.1.11",
+  "baseRevision": "a740045",
+  "handoffEvidence": "foundation-accepted-local-and-hosted",
+  "activeTaskAtHandoff": null,
+  "completedTask": "I0.1",
+  "nextPlannedTasks": ["I0.2", "I0.3"],
+  "acceptanceRecord": "docs/foundation-acceptance.md",
+  "scope": ["documentation-only"],
+  "stopBefore": "I0.2",
   "toolchain": {"node": "26.15.1", "pnpm": "12.31.0", "typescript": "6.0.3"},
-  "review": "github-actions-ci-and-documentation",
-  "ci": {"workflow": ".github/workflows/ci.yml", "jobs": ["quality", "postgres"], "local": "passed", "hosted": "pending-owner-push", "actionlint": "1.7.12", "postgresCleanup": "verified-success-and-failure"},
+  "review": "bilingual-documentation",
+  "ci": {"workflow": ".github/workflows/ci.yml", "jobs": ["quality", "postgres"], "local": "passed", "hosted": "success", "testedCommit": "a740045c954913f2c80bf508a7b0587d04c16236", "runUrl": "https://github.com/MehdiGolzar/novara/actions/runs/53168867888", "dependencyAudits": "success", "actionlint": "1.7.12", "postgresCleanup": "verified-success-and-failure"},
   "database": {"image": "postgres:17.12-bookworm", "engine": "29.7.2", "compose": "5.5.0", "bind": "127.0.0.1:5432", "volume": "novara_postgres_data", "runtime": "isolated-project-verified-stopped", "auth": "scram-sha-256", "persistence": "recreated-and-restarted"},
-  "auditEvidence": "local-ci-three-checks-passed",
+  "auditEvidence": "prior-local-three-checks-and-hosted-audit-step-passed",
   "baselineTestsPassed": {"environment": 68, "boundaries": 41, "registry": 80},
   "localTestsPassed": {"environment": 68, "boundaries": 52, "registry": 89},
   "uniqueTestsPassed": 209,
@@ -57,10 +66,12 @@
   "implementedHttpOperations": 0,
   "contractVerification": "pending-real-openapi-and-http-tests",
   "blocked": [],
-  "pending": ["owner-commit", "hosted-ci-verification", "new-authorization-for-I0.1.11"],
-  "git": {"staged": 0, "unstagedModified": 11, "untracked": 4},
+  "pending": ["owner-commit", "new-authorization-for-I0.2-and-I0.3"],
+  "git": {"staged": 12, "unstagedModified": 21, "untracked": 22},
+  "documentationInventory": "docs/documentation.md",
   "handoffEditions": ["docs/project-context.md", "docs/project-context.en.md"],
-  "ownerAccepted": ["I0.1.7", "I0.1.8", "api-vitest-migration", "bilingual-handoff", "I0.1.9"],
+  "ownerAccepted": ["I0.1", "I0.1.7", "I0.1.8", "api-vitest-migration", "bilingual-handoff", "I0.1.9"],
+  "independentReview": ["I0.1.7", "I0.1.8", "I0.1.9", "I0.1.10", "api-vitest-migration", "bilingual-handoff"],
   "debtApproval": "explicit-owner-only",
   "approvedDeferrals": [],
   "consumerGuides": ["docs/backend-integration-guide.md", "docs/backend-integration-guide.en.md"],
@@ -69,21 +80,38 @@
 }
 ```
 
+### State observed on 2027-01-02
+
+On main at `a740045`, the owner had already staged 12 paths for foundation acceptance. The documentation pass modifies 21 existing Markdown files and adds 22, including the inventory pair. The staged snapshot predates these edits. Review both layers before the owner commits.
+
+- **Scope** The [inventory](documentation.en.md) links 23 pairs including 3 preserved historical sources. The registry retains I0.1 as done and 84 planned operations. Both guides retain zero implemented HTTP operations. Debt status is unchanged.
+- **Evidence** This pass checks document coverage, links, identifiers, examples, handoff JSON, formatting, registry and Git differences. The earlier hosted run and application results remain historical evidence. No new hosted execution occurred.
+- **Rollback and continuation** Reverse only the documentation pass against the pre-edit versions and remove its new files. Preserve the staged acceptance changes. Compare Git with this snapshot before proceeding. Wait for authorization for I0.2 and I0.3.
+
 ### State observed on 2027-01-01
+
+On main at `a740045`, the starting tree was clean and matched origin/main. I0.1.11 modifies 11 documents and adds 1 acceptance record. Nothing is staged. Stop before I0.2. Compare Git and owner instructions before continuing.
+
+- **Acceptance** The [foundation record](foundation-acceptance.en.md) covers each substep, evidence and limits. Independent review covered I0.1.7 through I0.1.10, the Vitest migration and bilingual documentation. The registry marks I0.1 done. All 84 operations remain planned.
+- **Hosted CI** [CI run 53168867888](https://github.com/MehdiGolzar/novara/actions/runs/53168867888) passed on push to main for `a740045c954913f2c80bf508a7b0587d04c16236`. GitHub reported success for quality, postgres, Dependency audits and PostgreSQL smoke test. The result applies to that commit.
+- **Local checks** Typecheck, lint, formatting, test, coverage, registry, boundaries, direct registry tests and both Git diff checks passed. All 209 tests passed with none skipped. All four metrics for environment.ts were 100%. The 46 project files in the prior review package matched the baseline. Installation, local audits and persistence use earlier evidence. The debt register was reviewed. Both consumer guides retain zero implemented HTTP operations.
+- **Next action and rollback** After authorization, follow the proposed I0.2 and I0.3 sequence in the record. Verify real NestJS injection and Vitest metadata, connect Prisma and test service recovery and the Persian page. To roll back, revert only this step’s documentation delta and regenerate CSVs from the reconciled registry.
+
+### I0.1.10 handoff before hosted verification
 
 On main at `0da71f6`, the starting tree was clean and matched origin/main. I0.1.10 adds 4 files and modifies 11. Nothing is staged. Stop before I0.1.11. Compare Git and owner instructions before continuing.
 
-- **CI** The [workflow](../.github/workflows/ci.yml) runs on push, pull requests and manual dispatch with read-only contents access. The two jobs isolate quality and PostgreSQL. [Decision 0005](adr/0005-github-actions.md) records pinned action commits, policies and rollback. The owner accepted I0.1.9 after independent review.
+- **CI** The [workflow](../.github/workflows/ci.yml) runs on push, pull requests and manual dispatch with read-only contents access. The two jobs isolate quality and PostgreSQL. [Decision 0005](adr/0005-github-actions.en.md) records pinned action commits, policies and rollback. The owner accepted I0.1.9 after independent review.
 - **Local checks** actionlint 1.7.12, YAML, Bash syntax and script references passed. A fresh copy with an empty store used the pinned Node version and verified pnpm download. A registry metadata timeout required a retry. Frozen strict-peer installation passed with an unchanged lockfile. Typecheck, lint, formatting, tests, coverage, registry and boundaries passed. All 209 tests passed, with full coverage for environment.ts. All three audits passed without findings. The debt register stayed unchanged.
 - **Database** The isolated Compose project passed configuration, startup, health, authenticated SELECT 1 and wrong-password rejection. Cleanup of the temporary container, network and volume was verified on success and forced failure. Persistence and recovery remain I0.1.9 evidence.
-- **Pending** The hosted workflow has yet to run. After an authorized push, follow [README](../README.md) to check both jobs and record the run link and SHA. Preserve the earlier evidence below. Roll back only this step's files and regenerate CSVs from the reconciled registry. Both consumer guides were reviewed with no contract impact.
+- **Pending** The hosted workflow has yet to run. After an authorized push, follow [README](../README.en.md) to check both jobs and record the run link and SHA. Preserve the earlier evidence below. Roll back only this step's files and regenerate CSVs from the reconciled registry. Both consumer guides were reviewed with no contract impact.
 
 ### I0.1.9 handoff before independent acceptance
 
 On main at `2b5e4f5` the starting tree was clean. I0.1.9 adds 3 files and modifies 10, with no staged changes. Stop before I0.1.10. Compare Git and owner instructions before continuing.
 
-- **Local database** The [Compose file](../compose.yaml) starts PostgreSQL 17.12 alone on 127.0.0.1:5432 by default. The named volume stores data under /var/lib/postgresql/data. The [backend guide](backend.md) explains ignored local credentials, stopping and troubleshooting. Both applications remain host-based.
-- **Verification** The first TCP test accepted an incorrect password on loopback. Setting initdb host authentication to SCRAM fixed it on a fresh isolated volume. The server rejected the incorrect password, accepted authenticated psql and returned 1 for SELECT 1. Health, local port publishing, the synthetic row after recreation and recovery after restart passed. Only test data was removed. Both test containers stopped and their volumes remain. [Decision 0004](adr/0004-postgresql-compose.md) records the details.
+- **Local database** The [Compose file](../compose.yaml) starts PostgreSQL 17.12 alone on 127.0.0.1:5432 by default. The named volume stores data under /var/lib/postgresql/data. The [backend guide](backend.en.md) explains ignored local credentials, stopping and troubleshooting. Both applications remain host-based.
+- **Verification** The first TCP test accepted an incorrect password on loopback. Setting initdb host authentication to SCRAM fixed it on a fresh isolated volume. The server rejected the incorrect password, accepted authenticated psql and returned 1 for SELECT 1. Health, local port publishing, the synthetic row after recreation and recovery after restart passed. Only test data was removed. Both test containers stopped and their volumes remain. [Decision 0004](adr/0004-postgresql-compose.en.md) records the details.
 - **Project checks** Typecheck, lint, formatting, test, coverage, registry, boundaries, direct script tests and Git checks passed. All 209 unique tests passed, with 100% in all four metrics for environment.ts. Both consumer guides were reviewed. The contract, debt register and 84 planned operations are unchanged. Installation and audits below are previous evidence. Real ORM integration, business schemas and CI remain future work.
 - **Rollback** Stop the service and revert only this step's files, keeping local settings and volumes. Regenerate CSVs from the reconciled registry. The next step requires a new request.
 
@@ -91,8 +119,8 @@ On main at `2b5e4f5` the starting tree was clean. I0.1.9 adds 3 files and modifi
 
 On main at `2c9b81e`, the owner had already staged 17 modifications, one Jest configuration deletion and 9 additions. This documentation pass adds 11 unstaged edits and one untracked English handoff. I0.1 remains active. Stop before I0.1.9. Compare Git and the current owner instructions first.
 
-- **Completion review** In I0.1.5 and I0.1.6 the configuration validator and tests checked a single host and database, null bytes, invalid encoding, ambiguous paths and destination overrides. They preserve encoded credentials, IPv6, valid options and the original string. Errors omit input values. Readonly types and runtime freezing were tested. The API package retained its commands. In I0.1.7 and I0.1.8 the boundary and registry checks were compared with positive and negative fixtures, engineering rules and [decision 0002](adr/0002-module-boundaries.md). Read-only CSV verification and equivalent route checks are in place.
-- **Evidence sequence** The count rose from 189 tests (80 registry, 41 boundary, 68 environment) to 209. After relocation the owner reported a successful frozen install and tests. The online audit found six development advisories and one deprecated package. Following comparison and explicit approval, [decision 0003](adr/0003-api-test-runner.md) was implemented. The old import failed in a temporary copy. Changing only the test import fixed it. pnpm generated the lockfile. Frozen installation with strict peer checks passed in the repository and in an isolated workspace without node_modules using the existing cache.
+- **Completion review** In I0.1.5 and I0.1.6 the configuration validator and tests checked a single host and database, null bytes, invalid encoding, ambiguous paths and destination overrides. They preserve encoded credentials, IPv6, valid options and the original string. Errors omit input values. Readonly types and runtime freezing were tested. The API package retained its commands. In I0.1.7 and I0.1.8 the boundary and registry checks were compared with positive and negative fixtures, engineering rules and [decision 0002](adr/0002-module-boundaries.en.md). Read-only CSV verification and equivalent route checks are in place.
+- **Evidence sequence** The count rose from 189 tests (80 registry, 41 boundary, 68 environment) to 209. After relocation the owner reported a successful frozen install and tests. The online audit found six development advisories and one deprecated package. Following comparison and explicit approval, [decision 0003](adr/0003-api-test-runner.en.md) was implemented. The old import failed in a temporary copy. Changing only the test import fixed it. pnpm generated the lockfile. Frozen installation with strict peer checks passed in the repository and in an isolated workspace without node_modules using the existing cache.
 - **Local results** The checks in section 8, `pnpm test:unit` and the count from `node --test --test-isolation=none scripts/*.test.mjs` passed. The 89 registry, 52 boundary and 68 API tests total 209 unique tests with none skipped. V8 coverage of environment.ts was 100% in all four metrics. Type checking, lint, formatting, peers, engines and three audits passed. Restricted runs were repeated with authorized network access and temporary Vite writes. The register records resolution of the six advisories, deprecation and VM flag.
 - **Future acceptance** A temporary fixture passed three tests for ESM, mocking and constructor metadata. Real NestJS, database and HTTP tests, builds, browser checks and CI belong to their respective implementation phases. The consumer contract stayed unchanged and both guides were compared. Roll back only the migration delta in settings, tests, dependencies, lockfile and documents. Reconcile the registry and CSVs and retain owner drafts.
 
@@ -107,7 +135,7 @@ On main at `2c9b81e`, the owner had already staged 17 modifications, one Jest co
 ### Dependency security review history for I0.1.7 and I0.1.8 on 2026-12-31
 
 - **Owner report** Relocation was complete. Frozen installation at the new location succeeded and all 209 tests passed. The online audit reported 5 moderate and 1 low development advisories, zero known production vulnerabilities and only glob 10.5.0 deprecated. The owner did not report an empty-cache install.
-- **Independent rerun** With the handoff versions, `pnpm audit` and `pnpm audit deprecations` returned 1 with matching findings. `pnpm audit --prod` returned zero. GHSA-ph72-6qx5-m2gq and GHSA-w4g8-mp59-hhc3 were added as TD-007 and TD-008 in the [debt register](technical-debt.md). TD-001 through TD-004 were also open. TD-005 tracked deprecation and TD-006 tracked ESM separately.
+- **Independent rerun** With the handoff versions, `pnpm audit` and `pnpm audit deprecations` returned 1 with matching findings. `pnpm audit --prod` returned zero. GHSA-ph72-6qx5-m2gq and GHSA-w4g8-mp59-hhc3 were added as TD-007 and TD-008 in the [debt register](technical-debt.en.md). TD-001 through TD-004 were also open. TD-005 tracked deprecation and TD-006 tracked ESM separately.
 - **Technical result** No compatible fix was found for the parents of Jest 30.5.2. ts-jest 29.4.16 retained the glob and minimatch paths. In temporary copies, node:test with tsc and Vitest 5.1.2 with V8 coverage without SWC both passed frozen installation and all three audits. The separate SWC route stopped because its build script lacked permission. The register records the comparison, small experiments and acceptance criteria.
 - **Decision at that time** Vitest without SWC was proposed for the API. The owner's migration decision was pending. Dependencies, lockfile, build policy, minimum release age, global settings and tests stayed unchanged. Acceptance and deferral were unapproved. The findings remained active. This review involved no behavioral change or code correction cycle.
 - **Evidence on the existing tree** The main installation was not repeated. Typecheck, lint, format:check, test, test:coverage with a temporary output path, registry:test, registry:check, boundaries:check, both direct script tests in section 8, CSV verification, peers check and audit engines passed. The count from `node --test --test-isolation=none scripts/*.test.mjs` included 89 registry and 52 boundary tests. With 68 Jest tests the unique total was 209. All four coverage metrics were at one hundred percent for environment.ts alone. Regenerating CSVs in a temporary copy gave identical output. Git diff checks passed.
@@ -123,7 +151,7 @@ On main at `2c9b81e`, the owner had already staged 17 modifications, one Jest co
 
 ### Earlier execution history and rollback before the focused review
 
-- The shell initially used Node 24.14.0. Following [README](../README.md), `nvm use` and prioritizing `.tools/bin` in the session PATH enabled Node 26.15.1 and pnpm 12.31.0. The earlier internal database error did not recur with the same message. Installation initially failed with `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK` and a read-only filesystem. An empty cache also required DNS. For the existing tree the subshell below temporarily selected a lock location and the store from the installed tree. Versions and security policy stayed fixed. This demonstrated installation on an existing tree with a valid cache. A fresh install was still unverified at that point.
+- The shell initially used Node 24.14.0. Following [README](../README.en.md), `nvm use` and prioritizing `.tools/bin` in the session PATH enabled Node 26.15.1 and pnpm 12.31.0. The earlier internal database error did not recur with the same message. Installation initially failed with `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK` and a read-only filesystem. An empty cache also required DNS. For the existing tree the subshell below temporarily selected a lock location and the store from the installed tree. Versions and security policy stayed fixed. This demonstrated installation on an existing tree with a valid cache. A fresh install was still unverified at that point.
 
 ```sh
 nvm use
@@ -142,7 +170,7 @@ export PATH="$PWD/.tools/bin:$PATH"
 - **Blocker at the time** Proxy DNS blocked all three audits. Four development advisories matched the lockfile. Acceptance of TD-001 through TD-005 remained open. If the audit revealed no compatible solution, the owner was to decide on alternatives or explicit deferral with scope and deadline. TD-006 remained open for actual integration. No debt or extension was accepted.
 - **Rollback** There was no migration or change to operational data. Before merging, isolate the step's delta against the session baseline. Revert only the relevant changes, preserving owner drafts in code, tests, commands, documentation and evidence. Regenerate and check CSVs from the reconciled registry. Replacing the whole tree with HEAD would lose drafts.
 
-**Next steps after review and a new request** I0.1.9 covered PostgreSQL and Compose. I0.1.10 covered CI and documentation. I0.1.11 is proposed for infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
+**Next steps after review and a new request** I0.1.9 covered PostgreSQL and Compose. I0.1.10 covered CI and documentation. I0.1.11 completed infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
 
 ## 2. Source map and conflict resolution
 
@@ -150,10 +178,10 @@ export PATH="$PWD/.tools/bin:$PATH"
 |---|---|---|
 | Scope and permission | Current owner instructions, `AGENTS.md` and app guides | Old data and examples confer no new authority. Clarify material conflicts. |
 | Implementation | [Registry](registry.json), code, history, tests and evidence for the same version | Edit progress only in the registry. Service, consumer and contract statuses are separate. Implementation CSVs are outputs. |
-| Rationale and order | [Roadmap](roadmap.md), [acceptance](acceptance.md), decisions in `docs/adr/` | Record context, options, rationale, consequences and reversal conditions for new decisions. |
-| Contract and consumer experience | [Backend](backend.md), [web](frontend.md), [filters](filters.md), [Persian](backend-integration-guide.md), [English](backend-integration-guide.en.md) | Once built, behavior, contract tests and OpenAPI for the same version must agree. Discrepancies block acceptance. |
-| Deferred work | [Technical debt register](technical-debt.md) | A finding, owner-approved deferral and evidenced resolution are distinct states. |
-| Design origins | [Demo start](design/START-HERE.md), [handoff](design/Novara-Handoff.md), [matrix](scope-5.5.csv), [implementation plan](Novara-Implementation-Plan.html) | Preserve historical files and their statuses as design and decision records. |
+| Rationale and order | [Roadmap](roadmap.en.md), [acceptance](acceptance.en.md), decisions in `docs/adr/` | Record context, options, rationale, consequences and reversal conditions for new decisions. |
+| Contract and consumer experience | [Backend](backend.en.md), [web](frontend.en.md), [filters](filters.en.md), [Persian](backend-integration-guide.md), [English](backend-integration-guide.en.md) | Once built, behavior, contract tests and OpenAPI for the same version must agree. Discrepancies block acceptance. |
+| Deferred work | [Technical debt register](technical-debt.en.md) | A finding, owner-approved deferral and evidenced resolution are distinct states. |
+| Design origins | [Demo start](translations/START-HERE.en.md), [handoff](translations/Novara-Handoff.en.md), [matrix](scope-5.5.csv), [implementation plan](Novara-Implementation-Plan.html) | Preserve historical files and their statuses as design and decision records. |
 
 Use this guide and the specific authority for each subject. For details, `docs/design/inventory.csv` lists all 80 initial sections and `docs/design/release.csv` defines launch scope. `docs/design/tasks.csv` records historical design and implementation work and differs from `docs/tasks.csv`. The baseline registry lists the path, role, purpose and consumer of all 84 initial operations. Counts here are historical snapshots, with room for future growth.
 
@@ -244,7 +272,7 @@ Visual review recorded 39 storefront, 18 admin and 15 integrated frames at each 
 
 ## 6. Initial order and objectives
 
-These tables are a navigation snapshot of plan 5.5. Change status only in the registry. Check current criteria against the [roadmap](roadmap.md).
+These tables are a navigation snapshot of plan 5.5. Change status only in the registry. Check current criteria against the [roadmap](roadmap.en.md).
 
 | Phase | Tasks in registry order | Operations | IDs |
 |---|---|---|---|
@@ -291,7 +319,7 @@ These tables are a navigation snapshot of plan 5.5. Change status only in the re
 
 ### Acceptance scenarios at handoff
 
-For implementation references or new tests use the [acceptance source](acceptance.md). This historical snapshot is for human reference only.
+For implementation references or new tests use the [acceptance source](acceptance.en.md). This historical snapshot is for human reference only.
 
 | ID | Scenario | Expected result |
 |---|---|---|
@@ -395,16 +423,18 @@ git status --short
 | Date and step | Decision and rationale | Source and authority | Evidence and files | Impact or review condition |
 |---|---|---|---|---|
 | 2026-12-31, I0.1.7 and I0.1.8 | Owner's continuation instruction superseded the previous message. Stop before I0.1.9 and leave the commit to the owner for independent review. | Continuation request, items 1, 6, 8 and 9 | Three AGENTS.md files, guides and debt register | Bilingual maintenance is part of the task. Scope changes or deferral require a later explicit owner decision. |
-| 2026-12-31, I0.1 review | Single-host input, no destination override in query and API ownership of test commands | Local correction under item 3, driver choice open | [Configuration](backend.md) and environment tests | Multiple hosts are restricted. Revisit with connection tests if the driver requires them. |
-| 2026-12-31, I0.1.7 | Resolve using app settings in place of base settings alone. Local maintenance cost weighed against a new dependency. | Item 4 implementation for review | [Decision 0002](adr/0002-module-boundaries.md) | Evaluate a standard tool with the same tests if transitive graphs or precise conditional resolution become necessary. |
-| 2026-12-31, I0.1.8 | Require a complete acceptance row instead of extracting every T reference to prevent prose from creating progress. | Item 5 implementation for review | [Acceptance](acceptance.md) and scripts/check.test.mjs | Change extraction and tests together if the row format changes. |
+| 2026-12-31, I0.1 review | Single-host input, no destination override in query and API ownership of test commands | Local correction under item 3, driver choice open | [Configuration](backend.en.md) and environment tests | Multiple hosts are restricted. Revisit with connection tests if the driver requires them. |
+| 2026-12-31, I0.1.7 | Resolve using app settings in place of base settings alone. Local maintenance cost weighed against a new dependency. | Item 4 implementation for review | [Decision 0002](adr/0002-module-boundaries.en.md) | Evaluate a standard tool with the same tests if transitive graphs or precise conditional resolution become necessary. |
+| 2026-12-31, I0.1.8 | Require a complete acceptance row instead of extracting every T reference to prevent prose from creating progress. | Item 5 implementation for review | [Acceptance](acceptance.en.md) and scripts/check.test.mjs | Change extraction and tests together if the row format changes. |
 | 2026-12-31, focused I0.1.7 and I0.1.8 review | Use layer position instead of global search. Reject dot path segments and duplicate definitions and ignore fenced examples. | Independent review request, items 1 and 2 | scripts/boundaries.test.mjs and scripts/check.test.mjs | Simplicity comes with format constraints. Revisit tests after layout or acceptance format changes. |
 | 2026-12-31, handoff | Separate model and level recommendations for execution and planning | Explicit owner preference in review item 4 | Collaboration preferences | Revisit for availability, risk and cost per slice. |
-| 2026-12-31, I0.1.7 and I0.1.8 security | Keep the lockfile during review and propose Vitest without SWC for API because no compatible fix was available. | Owner requested evaluation without granting deferral or migration authority. | [Debt register](technical-debt.md) and three online audits | Revisit the remedy if a fixed parent ships or the owner decides. |
-| 2027-01-01, I0.1.7 and I0.1.8 | Owner approved Vitest without SWC to remove vulnerable paths and retain test style. | Local API migration and completion review | [Decision 0003](adr/0003-api-test-runner.md), [debt register](technical-debt.md), 209 tests and three successful audits | Reproduce metadata or coverage failures and obtain an owner decision on rollback. |
+| 2026-12-31, I0.1.7 and I0.1.8 security | Keep the lockfile during review and propose Vitest without SWC for API because no compatible fix was available. | Owner requested evaluation without granting deferral or migration authority. | [Debt register](technical-debt.en.md) and three online audits | Revisit the remedy if a fixed parent ships or the owner decides. |
+| 2027-01-01, I0.1.7 and I0.1.8 | Owner approved Vitest without SWC to remove vulnerable paths and retain test style. | Local API migration and completion review | [Decision 0003](adr/0003-api-test-runner.en.md), [debt register](technical-debt.en.md), 209 tests and three successful audits | Reproduce metadata or coverage failures and obtain an owner decision on rollback. |
 | 2027-01-01, I0.1.7 and I0.1.8 handoff | Implementation and migration accepted after independent review. Synchronize both editions for continuity across models. | Owner instruction for pre-commit documentation | Both handoff editions, AGENTS.md and review package | Revisit both editions and recommendations when evidence or model capabilities change. |
-| 2027-01-01, I0.1.9 | Pin PostgreSQL 17.12 and enforce TCP SCRAM including loopback for local development. | Owner request for PostgreSQL and Compose | [Decision 0004](adr/0004-postgresql-compose.md), authenticated SQL, recreation and restart | Reassess storage and restore before major upgrades. |
-| 2027-01-01, I0.1.10 | Use GitHub Actions for the existing host with separate quality and database jobs. | Owner request and acceptance of I0.1.9 | [Decision 0005](adr/0005-github-actions.md), local checks and cleanup | Verify the hosted run after the owner pushes. Revisit on platform changes. |
+| 2027-01-01, I0.1.9 | Pin PostgreSQL 17.12 and enforce TCP SCRAM including loopback for local development. | Owner request for PostgreSQL and Compose | [Decision 0004](adr/0004-postgresql-compose.en.md), authenticated SQL, recreation and restart | Reassess storage and restore before major upgrades. |
+| 2027-01-01, I0.1.10 | Use GitHub Actions for the existing host with separate quality and database jobs. | Owner request and acceptance of I0.1.9 | [Decision 0005](adr/0005-github-actions.en.md), local checks and cleanup | Verify the hosted run after the owner pushes. Revisit on platform changes. |
+| 2027-01-01, I0.1.11 | Close I0.1 after local and hosted verification. | Owner request for foundation acceptance | [Acceptance record](foundation-acceptance.en.md), registry and CI run 53168867888 | Reassess if evidence diverges from the delivered revision. |
+| 2027-01-02, I0.1.11 | Require paired Markdown updates to preserve continuity across languages. | Owner instruction before commit | [Inventory](documentation.en.md) and AGENTS.md | Reconcile both editions with the authoritative evidence on each change. |
 
 ### Starting a new session
 

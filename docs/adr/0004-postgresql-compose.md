@@ -1,5 +1,7 @@
 # 0004 — PostgreSQL محلی با Docker Compose
 
+[English](0004-postgresql-compose.en.md)
+
 تصمیم اجرایی I0.1.9 در ۲۰۲۷-۰۱-۰۱، پذیرفته‌شده پس از بازبینی مستقل
 
 ## زمینه و نسخه

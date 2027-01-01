@@ -2,7 +2,7 @@
 
 [فارسی](backend-integration-guide.md) · [Setup](#setup) · [Sessions](#session) · [Index](#index) · [Capability template](#capability) · [Operation template](#operation) · [Maintenance](#maintenance)
 
-Last reviewed **2027-01-01 · I0.1.10** — Continuous integration with GitHub Actions left the consumer contract unchanged. There are zero implemented HTTP operations.
+Last reviewed **2027-01-02 · I0.1.11** — Bilingual documentation review left the consumer contract unchanged. There are zero implemented HTTP operations.
 
 ## Status and sources of truth
 

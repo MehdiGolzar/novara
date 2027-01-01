@@ -2,7 +2,7 @@
 
 برای شروع و تحویل هر گام، سند ادامهٔ [فارسی](project-context.md) و [English](project-context.en.md)، [دفتر بدهی](technical-debt.md) و هر دو راهنمای مصرف‌کنندهٔ [فارسی](backend-integration-guide.md) و [انگلیسی](backend-integration-guide.en.md) را تطبیق دهید.
 
-در I0.1 بستهٔ خصوصی `@novara/api` در فضای کاری تعریف شده است. راه‌اندازی NestJS، Prisma، پایگاه داده و تولید OpenAPI هنوز انجام نشده‌اند. برای اجرای محلی، سرویس روی میزبان و PostgreSQL در Docker Compose با volume نام‌دار اجرا خواهد شد. [تصمیم زیرساخت](adr/0001-project-workspace-and-runtime.md)
+در I0.1 بستهٔ خصوصی `@novara/api` در فضای کاری تعریف شده است. PostgreSQL محلی در Docker Compose با volume نام‌دار اجرا می‌شود. راه‌اندازی NestJS و Prisma، اتصال سرویس روی میزبان و تولید OpenAPI به مراحل آینده تعلق دارند. [تصمیم زیرساخت](adr/0001-project-workspace-and-runtime.md)
 
 ## تنظیمات محیطی I0.1
 
@@ -15,6 +15,45 @@
 | `DATABASE_URL` | نشانی `postgresql://` یا `postgres://` با یک میزبان TCP و یک نام پایگاه در یک جزء مسیر، بدون fragment و با کدگذاری معتبر UTF-8. درگاه صریح باید معتبر و غیرصفر باشد |
 
 در اولین خطا نام کلید و قالب مورد انتظار گزارش می‌شود. مقدار ورودی، نشانی اتصال و کل شیء نباید در لاگ یا وب منتشر شوند. تنظیمات نامرتبط حذف می‌شوند. خروجی اعتبارسنجی منجمد است و نوع آن فقط‌خواندنی است. قرارداد عمداً یک میزبان TCP، یک نام پایگاه و یک جزء مسیر را می‌پذیرد؛ میزبان چندگانه پشتیبانی نمی‌شود. کدگذاری درصدی معتبر برای اعتبارنامه و نام پایگاه حفظ می‌شود، اما بایت UTF-8 نامعتبر، بایت صفر رمزگشایی‌شده و مسیر مبهم یا چندبخشی رد می‌شوند. نام پایگاه پس از یک بار رمزگشایی نمی‌تواند نقطه، دو نقطهٔ متوالی به‌تنهایی یا شامل ممیز مسیر در هر جهت باشد. IPv6 در کروشه، درگاه ۱ تا ۶۵۵۳۵ و گزینه‌هایی مانند sslmode و application_name حفظ می‌شوند. میزبان دارای درصد، درگاه خالی و کلیدهای host، hostaddr، port و dbname در query رد می‌شوند. این تابع تنها زیرمجموعهٔ اعلام‌شدهٔ PostgreSQL را بررسی می‌کند. اعتبار کاربر، دسترس‌پذیری، گزینه‌های درایور و اتصال واقعی بررسی نمی‌شوند. اتصال تابع به شروع NestJS و جلوگیری از پذیرش درخواست در صورت خطا هنوز باز است. این تغییر مهاجرت ندارد و بازگشت آن با بازگرداندن کد و تنظیمات همان نسخه انجام می‌شود.
+
+## PostgreSQL توسعهٔ محلی در I0.1.9
+
+[تصمیم ۰۰۰۴](adr/0004-postgresql-compose.md) نسخه و مسیر داده را ثبت می‌کند. از ریشهٔ مخزن با Docker Engine فعال و Compose استفاده کنید. پیش از اولین اجرا، از آزاد بودن درگاه و نبود پروژهٔ دیگری با نام novara مطمئن شوید. اگر volume از قبل وجود دارد، مالکیت و تنظیمات آن را بررسی کنید. این فرمان‌ها برای اولین راه‌اندازی در Bash با OpenSSL و بدون رهگیری فرمان‌ها هستند. نمونه‌های .env.example و apps/api/.env.example را با خروجی مورد انتظار مقایسه کنید. در صورت وجود هر یک از دو فایل، ابتدا تنظیمات موجود را بررسی کنید.
+
+```sh
+docker compose version
+docker ps --filter publish=5432 --format '{{.Names}}'
+docker volume ls --filter name=novara_postgres_data
+ss -ltn 'sport = :5432'
+(
+  set -euC
+  umask 077
+  test ! -e .env.postgres
+  test ! -e apps/api/.env
+  password=$(openssl rand -hex 32)
+  test -n "$password"
+  printf 'NOVARA_DB_USER=novara\nNOVARA_DB_NAME=novara_dev\nNOVARA_DB_PORT=5432\nNOVARA_DB_PASSWORD=%s\n' "$password" > .env.postgres
+  printf 'NODE_ENV=development\nAPI_PORT=3001\nDATABASE_URL=postgresql://novara:%s@127.0.0.1:5432/novara_dev\n' "$password" > apps/api/.env
+)
+```
+
+فایل‌های محلی در Git نادیده گرفته می‌شوند. دسترسی را به حساب خود محدود کنید. نام کاربر `NOVARA_DB_USER`، پایگاه `NOVARA_DB_NAME` و درگاه میزبان `NOVARA_DB_PORT` به ترتیب پیش‌فرض novara، novara_dev و 5432 دارند. `NOVARA_DB_PASSWORD` الزامی است. از رمز یکتای تصادفی استفاده کنید. مقدارهای صادرشده در پوسته بر فایل محیطی اولویت دارند. برای تداخل درگاه، مثلاً 55432 را در هر دو فایل جایگزین کنید. پورت داخلی همیشه 5432 است.
+
+در فایل API سه کلید جدول بالا را نگه دارید. ساختار نشانی `postgresql://USER:PASSWORD@127.0.0.1:PORT/DATABASE` است. کاربر، نام پایگاه و درگاه را با Compose هماهنگ کنید. برای رمزهای دارای نویسهٔ خاص، مقدار خام را در فایل Compose با رعایت قواعد نقل‌قول و مقدار درصدکدشده را در URL قرار دهید. رمز هگزادسیمال تولیدشده نیازی به تبدیل ندارد. اعتبارسنج فعلی ورودی صریح دریافت می‌کند. در آینده راه‌اندازی سرویس مسئول بارگذاری فایل است.
+
+```sh
+docker compose --env-file .env.postgres config --quiet
+docker compose --env-file .env.postgres up -d --wait --wait-timeout 90 postgres
+docker compose --env-file .env.postgres ps postgres
+docker compose --env-file .env.postgres port postgres 5432
+docker compose --env-file .env.postgres exec -T postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -X -w -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atqc "SELECT 1"'
+docker compose --env-file .env.postgres logs --no-color --tail 100 postgres | grep -oE 'database system is ready to accept connections|database system is shut down|password authentication failed|FATAL|PANIC'
+docker compose --env-file .env.postgres stop postgres
+```
+
+در حالت سالم، خروجی پورت فقط `127.0.0.1:5432` یا درگاه انتخابی است و نتیجهٔ پرس‌وجو ۱ است. فرمان گزارش فقط عبارت‌های ثابت را نمایش می‌دهد. از انتشار خروجی کامل config، inspect، لاگ و نشانی اتصال بپرهیزید. در صورت شکست اتصال، سلامت، درگاه، اولویت متغیرهای پوسته و تطابق مقادیر دو فایل را بررسی کنید. مقداردهی کاربر، رمز و پایگاه فقط روی volume خالی انجام می‌شود. تغییر فایل به‌تنهایی رمز پایگاه موجود را عوض نمی‌کند. برای بازیابی، تنظیمات قبلی را بازگردانید یا با اختیار لازم از روش تغییر رمز PostgreSQL استفاده کنید. توقف و بازسازی کانتینر دادهٔ volume را حفظ می‌کنند. برای ارتقا ابتدا بازیابی پشتیبان را بیازمایید.
+
+این محیط فقط برای توسعهٔ محلی است. کاربر اولیه دسترسی مدیریتی دارد و مدیر Docker می‌تواند متغیرهای کانتینر را بخواند. در تولید باید نقش محدود سرویس، مدیریت اختصاصی راز، شبکهٔ خصوصی، اتصال امن، پشتیبان و بازیابی آزموده‌شده تعریف شوند. وب فقط از API استفاده می‌کند.
 
 ## مرزهای import
 

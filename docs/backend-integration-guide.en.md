@@ -2,7 +2,7 @@
 
 [فارسی](backend-integration-guide.md) · [Setup](#setup) · [Sessions](#session) · [Index](#index) · [Capability template](#capability) · [Operation template](#operation) · [Maintenance](#maintenance)
 
-Last reviewed **2027-01-01 · I0.1.7 / I0.1.8** — Synchronizing the two project handoff editions left the consumer contract unchanged. There are zero implemented HTTP operations.
+Last reviewed **2027-01-01 · I0.1.9** — Local PostgreSQL setup with Docker Compose left the consumer contract unchanged. There are zero implemented HTTP operations.
 
 ## Status and sources of truth
 

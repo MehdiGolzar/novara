@@ -8,15 +8,15 @@
 
 **First action** Read the owner's current instructions, the [root rules](../AGENTS.md) and the applicable [API](../apps/api/AGENTS.md) or [web](../apps/web/AGENTS.md) rules. From the root, compare `git status --short --branch`, unstaged and staged differences, new files and history with the JSON below. Preserve owner changes. Read only the relevant sections and their sources to keep costs down. On interruption, record the last test, blocker, authorized scope and first safe action.
 
-**Architecture** The pnpm workspace contains the API and web apps. The planned NestJS service is a modular monolith with Clean Architecture and selective DDD. Each module owns its writes. PostgreSQL and Prisma are planned for persistence and Next.js for the web. Only the OpenAPI-generated client and wire types are shared. [Decision 0002](adr/0002-module-boundaries.md) covers direct boundaries, unsupported cases and the composition root.
+**Architecture** The pnpm workspace contains the API and web apps. The planned NestJS service is a modular monolith with Clean Architecture and selective DDD. Each module owns its writes. PostgreSQL runs locally in Compose. Prisma is planned for persistence and Next.js for the web. Only the OpenAPI-generated client and wire types are shared. [Decision 0002](adr/0002-module-boundaries.md) covers direct boundaries, unsupported cases and the composition root.
 
-**Implementation status** I0.1 is active. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. Runnable applications, the database, CI and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.md) and [acceptance criteria](acceptance.md) define phase order and requirements. Section 5 contains design references.
+**Implementation status** I0.1 is active. Standalone configuration validation, dependency boundary checks, the registry and CSV generation work. All 84 operations are planned with backend, frontend and contract delivery flags off. Runnable applications, business schemas, CI and a real OpenAPI document are future work. The [registry](registry.json) is the sole editable progress source. The [roadmap](roadmap.md) and [acceptance criteria](acceptance.md) define phase order and requirements. Section 5 contains design references.
 
-**Latest work** After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.md) and the [debt register](technical-debt.md) record the evidence and its limits. Test real NestJS injection in I0.3.
+**Latest work** I0.1.9 verified PostgreSQL 17.12 with local TCP authentication, persistent storage, container recreation and restart. See [decision 0004](adr/0004-postgresql-compose.md) and [setup](backend.md). The owner accepted the bilingual handoff. Previous evidence follows. After installation succeeded at the new location, the owner approved the API test migration to Vitest without SWC. Following independent review the owner accepted the completed migration and I0.1.7 and I0.1.8. Six development advisories, the glob deprecation and the experimental Jest VM dependency were resolved. All 209 unique tests passed with full coverage in all four metrics for environment.ts. [Decision 0003](adr/0003-api-test-runner.md) and the [debt register](technical-debt.md) record the evidence and its limits. Test real NestJS injection in I0.3.
 
 **Working method** Activate the local versions using the [setup guide](../README.md). Section 8 lists frozen installation, tests, coverage, type checking, lint, boundaries, registry and audit commands. Reproduce the expected failure before fixing it. Make the smallest change, refactor and rerun tests. Use English for code, identifiers and logic comments and Persian for handoffs. Keep actual data and secrets out of the repository. Synchronize both editions of this document, both consumer guides and the debt register with evidence and rollback instructions at each step.
 
-**Next decision** The owner controls the commit. The proposed next step, I0.1.9 for PostgreSQL and Compose, requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
+**Next decision** The owner controls the commit. The proposed next step, I0.1.10 for CI and documentation, requires a new request. Purchases, deployments, irreversible changes and acceptance or extension of debt require explicit permission. Determine sales policies, shipping charges, return deadlines and actual providers before launch.
 
 ## 1. Handoff snapshot
 
@@ -28,13 +28,15 @@
   "designBaseline": "5.5",
   "progressSource": "docs/registry.json",
   "branch": "main",
-  "baseRevision": "2c9b81e",
-  "handoffEvidence": "local-working-tree-owner-accepted-after-independent-review",
+  "baseRevision": "2b5e4f5",
+  "handoffEvidence": "local-working-tree-postgresql-verified",
   "activeTaskAtHandoff": "I0.1",
-  "scope": ["I0.1.7", "I0.1.8"],
-  "stopBefore": "I0.1.9",
+  "scope": ["I0.1.9"],
+  "stopBefore": "I0.1.10",
   "toolchain": {"node": "26.15.1", "pnpm": "12.31.0", "typescript": "6.0.3"},
-  "review": "bilingual-handoff-and-onboarding",
+  "review": "postgresql-compose-local-development",
+  "database": {"image": "postgres:17.12-bookworm", "engine": "29.7.2", "compose": "5.5.0", "bind": "127.0.0.1:5432", "volume": "novara_postgres_data", "runtime": "isolated-project-verified-stopped", "auth": "scram-sha-256", "persistence": "recreated-and-restarted"},
+  "auditEvidence": "previous-vitest-migration",
   "baselineTestsPassed": {"environment": 68, "boundaries": 41, "registry": 80},
   "localTestsPassed": {"environment": 68, "boundaries": 52, "registry": 89},
   "uniqueTestsPassed": 209,
@@ -54,10 +56,10 @@
   "implementedHttpOperations": 0,
   "contractVerification": "pending-real-openapi-and-http-tests",
   "blocked": [],
-  "pending": ["owner-commit", "new-authorization-for-I0.1.9"],
-  "git": {"staged": 27, "stagedModified": 17, "stagedDeleted": 1, "stagedAdded": 9, "unstagedModified": 11, "untracked": 1},
+  "pending": ["owner-commit", "new-authorization-for-I0.1.10"],
+  "git": {"staged": 0, "unstagedModified": 10, "untracked": 3},
   "handoffEditions": ["docs/project-context.md", "docs/project-context.en.md"],
-  "ownerAccepted": ["I0.1.7", "I0.1.8", "api-vitest-migration"],
+  "ownerAccepted": ["I0.1.7", "I0.1.8", "api-vitest-migration", "bilingual-handoff"],
   "debtApproval": "explicit-owner-only",
   "approvedDeferrals": [],
   "consumerGuides": ["docs/backend-integration-guide.md", "docs/backend-integration-guide.en.md"],
@@ -67,6 +69,15 @@
 ```
 
 ### State observed on 2027-01-01
+
+On main at `2b5e4f5` the starting tree was clean. I0.1.9 adds 3 files and modifies 10, with no staged changes. Stop before I0.1.10. Compare Git and owner instructions before continuing.
+
+- **Local database** The [Compose file](../compose.yaml) starts PostgreSQL 17.12 alone on 127.0.0.1:5432 by default. The named volume stores data under /var/lib/postgresql/data. The [backend guide](backend.md) explains ignored local credentials, stopping and troubleshooting. Both applications remain host-based.
+- **Verification** The first TCP test accepted an incorrect password on loopback. Setting initdb host authentication to SCRAM fixed it on a fresh isolated volume. The server rejected the incorrect password, accepted authenticated psql and returned 1 for SELECT 1. Health, local port publishing, the synthetic row after recreation and recovery after restart passed. Only test data was removed. Both test containers stopped and their volumes remain. [Decision 0004](adr/0004-postgresql-compose.md) records the details.
+- **Project checks** Typecheck, lint, formatting, test, coverage, registry, boundaries, direct script tests and Git checks passed. All 209 unique tests passed, with 100% in all four metrics for environment.ts. Both consumer guides were reviewed. The contract, debt register and 84 planned operations are unchanged. Installation and audits below are previous evidence. Real ORM integration, business schemas and CI remain future work.
+- **Rollback** Stop the service and revert only this step's files, keeping local settings and volumes. Regenerate CSVs from the reconciled registry. The next step requires a new request.
+
+### Previous handoff and accepted implementation
 
 On main at `2c9b81e`, the owner had already staged 17 modifications, one Jest configuration deletion and 9 additions. This documentation pass adds 11 unstaged edits and one untracked English handoff. I0.1 remains active. Stop before I0.1.9. Compare Git and the current owner instructions first.
 
@@ -121,7 +132,7 @@ export PATH="$PWD/.tools/bin:$PATH"
 - **Blocker at the time** Proxy DNS blocked all three audits. Four development advisories matched the lockfile. Acceptance of TD-001 through TD-005 remained open. If the audit revealed no compatible solution, the owner was to decide on alternatives or explicit deferral with scope and deadline. TD-006 remained open for actual integration. No debt or extension was accepted.
 - **Rollback** There was no migration or change to operational data. Before merging, isolate the step's delta against the session baseline. Revert only the relevant changes, preserving owner drafts in code, tests, commands, documentation and evidence. Regenerate and check CSVs from the reconciled registry. Replacing the whole tree with HEAD would lose drafts.
 
-**After review and a new request** I0.1.9 is proposed for PostgreSQL and Compose, I0.1.10 for CI and documentation and I0.1.11 for infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
+**Next steps after review and a new request** I0.1.9 covered PostgreSQL and Compose. I0.1.10 is proposed for CI and documentation and I0.1.11 for infrastructure acceptance. I0.2 and I0.3 then form the first web and API slice. Show the store name from server data on a Persian page, test outages and recovery, separate process health from database readiness, seed repeatably and provide a contract that consumer tools can import. These planning substeps should not become separate registry IDs without reason.
 
 ## 2. Source map and conflict resolution
 
@@ -164,14 +175,14 @@ Use this guide and the specific authority for each subject. For details, `docs/d
 | Q04 | Proposed rules allow same-cost address changes before dispatch, manager review for differences, direct cancellation before preparation and manager review thereafter. After dispatch use the return process. | Test permission for every transition and server handling of races with dispatch. |
 | Q05 | Partial return case with quantity, reason, inspection, independent stock decision and refund receipt. | Decide actual costs, deadlines and refund method before launch. |
 | Q06 | One gateway, warehouse and shipment, two staff roles, minimal account and guest shopping until checkout. | Only the owner can expand scope. |
-| Q07 | Two apps in one repository, modular monolith, planned PostgreSQL and Prisma, integer rials in storage and tomans on display. | Verify actual installation and versions against the lockfile and ADR. |
+| Q07 | Two apps in one repository, modular monolith, local PostgreSQL and planned Prisma, integer rials in storage and tomans on display. | Verify actual installation and versions against the lockfile and ADR. |
 | Q08 | The default reservation is 15 minutes and configurable. Release once after definitive failure and recheck before another attempt. | Review the operational value before I5 and reconcile gateway responses in I6. |
 
 ## 4. Architecture and working methods
 
 - Reports and handoffs are in Persian. Code and identifiers are English. Put precise English comments beside every handwritten application logic line. Document public contracts in code. Generated files and formatting-only lines are exempt from line comments.
 - Deliver the smallest testable slice from API to UI with Red → Green → Refactor. Start each bug fix with a regression test. Record tests run and omitted, rollback, contract changes and acceptance evidence.
-- The pnpm workspace includes apps/api and apps/web. The latest reported versions are Node.js 26.15.1, pnpm 12.31.0 and TypeScript 6.0.3. Both apps are planned on the host with PostgreSQL in Docker Compose and named storage. Check compatibility for tools and versions yet to be installed.
+- The pnpm workspace includes apps/api and apps/web. The latest reported versions are Node.js 26.15.1, pnpm 12.31.0 and TypeScript 6.0.3. Both apps are planned on the host. PostgreSQL runs in Docker Compose with named storage. Check compatibility for tools and versions yet to be installed.
 - NestJS uses a Modular Monolith with Clean Architecture and proposed selective DDD, particularly for reservations, orders, payments and refunds. Each module owns its writes. Dependencies follow delivery → application → domain. Infrastructure implements application interfaces. Domain stays independent of NestJS and Prisma.
 - Use a versioned API, separate input and output DTOs, validation, RFC 9457 errors, request IDs, sanitized structured logs and separate histories for sensitive actions. Check role, ownership and permission for each action on the server. Test repeated requests and inventory contention.
 - The UI uses Next.js App Router, shadcn/ui and Tailwind, prioritizing Server Components, an OpenAPI-generated client and isolated app internals. Criteria include Persian RTL, keyboard use, mobile layout, recoverable forms, initial HTML, canonical URLs, structured data and prevention of public caching of personal information.
@@ -382,6 +393,7 @@ git status --short
 | 2026-12-31, I0.1.7 and I0.1.8 security | Keep the lockfile during review and propose Vitest without SWC for API because no compatible fix was available. | Owner requested evaluation without granting deferral or migration authority. | [Debt register](technical-debt.md) and three online audits | Revisit the remedy if a fixed parent ships or the owner decides. |
 | 2027-01-01, I0.1.7 and I0.1.8 | Owner approved Vitest without SWC to remove vulnerable paths and retain test style. | Local API migration and completion review | [Decision 0003](adr/0003-api-test-runner.md), [debt register](technical-debt.md), 209 tests and three successful audits | Reproduce metadata or coverage failures and obtain an owner decision on rollback. |
 | 2027-01-01, I0.1.7 and I0.1.8 handoff | Implementation and migration accepted after independent review. Synchronize both editions for continuity across models. | Owner instruction for pre-commit documentation | Both handoff editions, AGENTS.md and review package | Revisit both editions and recommendations when evidence or model capabilities change. |
+| 2027-01-01, I0.1.9 | Pin PostgreSQL 17.12 and enforce TCP SCRAM including loopback for local development. | Owner request for PostgreSQL and Compose | [Decision 0004](adr/0004-postgresql-compose.md), authenticated SQL, recreation and restart | Reassess storage and restore before major upgrades. |
 
 ### Starting a new session
 
